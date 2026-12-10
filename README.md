@@ -24,6 +24,40 @@ python3 -m unittest
 正常样例首条结果为 `G-N6`。异常样例结果为空或需澄清。
 可在已配置 pytest 的测试环境中运行 `pytest -q`。
 
+## 北街送牌单场景
+
+北街补登了 8 张立面补贴告示（`BJ-XG-01`…`BJ-XG-08`，各带牌号 `BJXG01`…`BJXG08`），
+每补登一张就恢复一次原公告（`BJ-GG-2026-001`，含 4 张街牌 `BJJP01`…`BJJP04`）。
+旧变更明细把每次恢复误记成新告示已公布，计数从 1 涨到 8；商户在正式发布前查不到新告示。
+
+判定以**发车时点已经正式公布的发布代次快照**为准：
+
+- 早班车 08:30 现在发，早于补贴办 09:00 开门公布 → 随车只有原公告 4 个牌号，
+  送牌单为「班次=早班」「随车牌号=[BJJP01,BJJP02,BJJP03,BJJP04]」；
+  8 张新告示状态为「已补登·待开门正式公布」，赶不上今天唯一一趟车，等明天。
+- 晚班车在 09:00 公布后发，才可载 4+8 共 12 个牌号（反事实班次，系统同样核对）。
+- 恢复原公告的回执走幂等表：中断后同账号同键重试读回与原件完全一致的回执，只落一次账；
+  补贴办随后发布第 2 代后，商户查询即可见全部 8 张新告示。
+- 7 个窗口并发查变更单，`beijie-perf` 与 `tests/test_beijie.py` 校验 p95 ≤ 30ms。
+
+```sh
+export BEIJIE_DB=/workspace/data/beijie.sqlite3
+python3 -m app --db "$BEIJIE_DB" --actor beijie-desk --role publisher beijie-init
+python3 -m app --db "$BEIJIE_DB" --actor beijie-desk --role publisher beijie-report
+python3 -m app --db "$BEIJIE_DB" --actor beijie-desk --role publisher beijie-manifest --shift morning
+python3 -m app --db "$BEIJIE_DB" --actor demo-viewer --role viewer beijie-search examples/beijie-search.json
+# 中断重试：使用补登时第 4 张恢复回执的原键与同一账号，读回与原件一致的回执
+python3 -m app --db "$BEIJIE_DB" --actor beijie-desk --role publisher \
+  beijie-restore examples/beijie-restore.json --key bj-restore-BJ-BG-20261210-01-04
+python3 -m app --db "$BEIJIE_DB" --actor beijie-desk --role publisher beijie-publish  # 补贴办开门公布 8 张新告示
+python3 -m app --db "$BEIJIE_DB" --actor beijie-desk --role publisher beijie-perf --windows 7 --repeats 100
+python3 -m app --db "$BEIJIE_DB" --actor beijie-desk --role publisher beijie-artifacts --out-dir deliverables
+```
+
+`beijie-artifacts` 在 `deliverables/` 写出 `北街送牌单.json/.md`、
+`北街八张告示公布状态报告.json/.md` 与附单的 `北街变更单.json`。
+验收测试见 `tests/test_beijie.py`（含 HTTP 七窗口 p95 与中断回执重试）。
+
 ## 业务流程
 
 - 08:30 导入北街与滨街的补贴窗口表。
@@ -66,11 +100,13 @@ app/                  Python 应用入口、命令和 HTTP 服务
   mutations.py        在同一事务内执行领域操作和重新发布
   feedback.py        曝光与反馈登记
   journal.py         幂等回执和审计事件
+  beijie.py          北街告示补登案卷、公布状态报准、送牌单与并发性能
   domain/            本业务查询、写入规则与演示数据
     contracts.py    项目约定、演示数据和可用操作
     engine.py       在线检索、推荐或答案选择
     workflow.py     业务变更校验及生成记录变更
     rewrite.py       查询和写入共用的业务规则
+    beijie.py       北街时序、班次/牌号规则与送牌单装配
 tests/               unittest 业务规则、并发、发布与端到端测试
 examples/            正常查询、异常查询和上线操作 JSON
 docs/                HTTP 合约和发布运行说明

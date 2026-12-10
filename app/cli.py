@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import logging
 import signal
 import sys
@@ -20,6 +21,12 @@ def input_file(path):
     if len(raw) > MAX_BODY:
         raise PayloadTooLarge("JSON input exceeds 1 MiB")
     return object_value(load(raw))
+
+
+def write_json_file(path, value):
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def stop_server(_signum, _frame):
@@ -51,6 +58,30 @@ def command_handler(args, service, actor):
         return {"events": service.events(actor, args.after)}
     if command == "measurements":
         return service.measurements(actor, args.generation)
+    if command == "beijie-init":
+        return service.beijie.seed_case(actor)
+    if command == "beijie-report":
+        result = service.beijie.report(actor)
+        if args.out:
+            write_json_file(args.out, result)
+        return result
+    if command == "beijie-manifest":
+        result = service.beijie.issue_manifest(actor, args.shift, args.at, args.key)
+        if args.out:
+            write_json_file(args.out, result)
+        return result
+    if command == "beijie-publish":
+        return service.beijie.publish_new_notices(actor, args.at)
+    if command == "beijie-perf":
+        return service.beijie.perf(actor, args.windows, args.repeats)
+    if command == "beijie-artifacts":
+        return service.beijie.export_artifacts(actor, args.out_dir)
+    if command == "beijie-restore":
+        body = input_file(args.input)
+        return service.beijie.restore(actor, body.get("order_no"), body.get("notice_id"), args.key)
+    if command == "beijie-search":
+        body = input_file(args.input)
+        return service.beijie.search_notices(actor, body.get("q", ""))
     body = input_file(args.input)
     if command == "search":
         return service.search(actor, body, args.observe)

@@ -1,4 +1,4 @@
-VERSION = 1
+VERSION = 2
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
@@ -79,4 +79,72 @@ CREATE TABLE IF NOT EXISTS responses (
 CREATE INDEX IF NOT EXISTS changes_by_document ON changes(document_id, change_no DESC);
 CREATE INDEX IF NOT EXISTS impression_actor ON impressions(actor, generation);
 CREATE INDEX IF NOT EXISTS journal_generation ON journal(generation, event DESC);
+CREATE TABLE IF NOT EXISTS bj_cases (
+    case_no TEXT PRIMARY KEY,
+    street TEXT NOT NULL,
+    title TEXT NOT NULL,
+    business_date TEXT NOT NULL,
+    original_publication_minute INTEGER NOT NULL,
+    morning_departure_minute INTEGER NOT NULL,
+    opening_publication_minute INTEGER NOT NULL,
+    evening_departure_minute INTEGER NOT NULL,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS bj_notices (
+    notice_id TEXT PRIMARY KEY,
+    case_no TEXT NOT NULL REFERENCES bj_cases(case_no),
+    role TEXT NOT NULL CHECK(role IN ('original','new')),
+    title TEXT NOT NULL,
+    plate_codes TEXT NOT NULL,
+    plate_labels TEXT NOT NULL,
+    registered_seq INTEGER NOT NULL,
+    change_no INTEGER,
+    scheduled_publish_minute INTEGER,
+    legacy_marked_published INTEGER NOT NULL DEFAULT 0 CHECK(legacy_marked_published IN (0,1)),
+    mark_step INTEGER
+);
+CREATE TABLE IF NOT EXISTS bj_change_orders (
+    order_no TEXT PRIMARY KEY,
+    case_no TEXT NOT NULL REFERENCES bj_cases(case_no),
+    street TEXT NOT NULL,
+    title TEXT NOT NULL,
+    total_new_notices INTEGER NOT NULL,
+    legacy_marked_count INTEGER NOT NULL,
+    status TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS bj_change_items (
+    item_no INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_no TEXT NOT NULL REFERENCES bj_change_orders(order_no),
+    notice_id TEXT NOT NULL,
+    step INTEGER NOT NULL,
+    kind TEXT NOT NULL CHECK(kind IN ('supplement','restore_original')),
+    change_no INTEGER,
+    restore_key TEXT,
+    legacy_marked_published INTEGER NOT NULL DEFAULT 0 CHECK(legacy_marked_published IN (0,1)),
+    UNIQUE(order_no, notice_id, kind)
+);
+CREATE TABLE IF NOT EXISTS bj_delivery_orders (
+    order_no TEXT NOT NULL REFERENCES bj_change_orders(order_no),
+    shift TEXT NOT NULL CHECK(shift IN ('morning','evening')),
+    shift_label TEXT NOT NULL,
+    departure_minute INTEGER NOT NULL,
+    as_of_generation INTEGER NOT NULL,
+    plate_codes TEXT NOT NULL,
+    plate_count INTEGER NOT NULL,
+    manifest TEXT NOT NULL,
+    request_key TEXT,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (order_no, shift)
+);
+CREATE TABLE IF NOT EXISTS bj_publications (
+    generation INTEGER PRIMARY KEY REFERENCES releases(generation),
+    case_no TEXT NOT NULL REFERENCES bj_cases(case_no),
+    published_at_minute INTEGER NOT NULL,
+    actor TEXT NOT NULL,
+    notice_ids TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS bj_items_order_step ON bj_change_items(order_no, step, item_no);
+CREATE INDEX IF NOT EXISTS bj_notices_case_seq ON bj_notices(case_no, registered_seq);
+CREATE INDEX IF NOT EXISTS bj_delivery_order ON bj_delivery_orders(order_no);
+CREATE INDEX IF NOT EXISTS bj_publications_time ON bj_publications(case_no, published_at_minute);
 """

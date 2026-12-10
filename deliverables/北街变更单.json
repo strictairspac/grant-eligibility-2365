@@ -1,0 +1,442 @@
+{
+  "order": {
+    "order_no": "BJ-BG-20261210-01",
+    "case_no": "BJ-CASE-20261210",
+    "street": "北街",
+    "title": "北街8张立面补贴告示补登变更单",
+    "total_new_notices": 8,
+    "legacy_marked_count": 8,
+    "status": "supplemented_pending_opening_publication"
+  },
+  "active_generation": 1,
+  "items": [
+    {
+      "item_no": 1,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-01",
+      "step": 1,
+      "kind": "supplement",
+      "change_no": 2,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第1张）",
+      "notice_role": "new",
+      "registered_seq": 1,
+      "plate_codes": [
+        "BJXG01"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 2,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-01",
+      "step": 1,
+      "kind": "restore_original",
+      "change_no": 2,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-01",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第1张）",
+      "notice_role": "new",
+      "registered_seq": 1,
+      "plate_codes": [
+        "BJXG01"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 3,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-02",
+      "step": 2,
+      "kind": "supplement",
+      "change_no": 3,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第2张）",
+      "notice_role": "new",
+      "registered_seq": 2,
+      "plate_codes": [
+        "BJXG02"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 4,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-02",
+      "step": 2,
+      "kind": "restore_original",
+      "change_no": 3,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-02",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第2张）",
+      "notice_role": "new",
+      "registered_seq": 2,
+      "plate_codes": [
+        "BJXG02"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 5,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-03",
+      "step": 3,
+      "kind": "supplement",
+      "change_no": 4,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第3张）",
+      "notice_role": "new",
+      "registered_seq": 3,
+      "plate_codes": [
+        "BJXG03"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 6,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-03",
+      "step": 3,
+      "kind": "restore_original",
+      "change_no": 4,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-03",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第3张）",
+      "notice_role": "new",
+      "registered_seq": 3,
+      "plate_codes": [
+        "BJXG03"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 7,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-04",
+      "step": 4,
+      "kind": "supplement",
+      "change_no": 5,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第4张）",
+      "notice_role": "new",
+      "registered_seq": 4,
+      "plate_codes": [
+        "BJXG04"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 8,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-04",
+      "step": 4,
+      "kind": "restore_original",
+      "change_no": 5,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-04",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第4张）",
+      "notice_role": "new",
+      "registered_seq": 4,
+      "plate_codes": [
+        "BJXG04"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 9,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-05",
+      "step": 5,
+      "kind": "supplement",
+      "change_no": 6,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第5张）",
+      "notice_role": "new",
+      "registered_seq": 5,
+      "plate_codes": [
+        "BJXG05"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 10,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-05",
+      "step": 5,
+      "kind": "restore_original",
+      "change_no": 6,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-05",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第5张）",
+      "notice_role": "new",
+      "registered_seq": 5,
+      "plate_codes": [
+        "BJXG05"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 11,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-06",
+      "step": 6,
+      "kind": "supplement",
+      "change_no": 7,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第6张）",
+      "notice_role": "new",
+      "registered_seq": 6,
+      "plate_codes": [
+        "BJXG06"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 12,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-06",
+      "step": 6,
+      "kind": "restore_original",
+      "change_no": 7,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-06",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第6张）",
+      "notice_role": "new",
+      "registered_seq": 6,
+      "plate_codes": [
+        "BJXG06"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 13,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-07",
+      "step": 7,
+      "kind": "supplement",
+      "change_no": 8,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第7张）",
+      "notice_role": "new",
+      "registered_seq": 7,
+      "plate_codes": [
+        "BJXG07"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 14,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-07",
+      "step": 7,
+      "kind": "restore_original",
+      "change_no": 8,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-07",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第7张）",
+      "notice_role": "new",
+      "registered_seq": 7,
+      "plate_codes": [
+        "BJXG07"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 15,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-08",
+      "step": 8,
+      "kind": "supplement",
+      "change_no": 9,
+      "restore_key": null,
+      "legacy_marked_published": true,
+      "notice_title": "北街立面补贴告示（补登第8张）",
+      "notice_role": "new",
+      "registered_seq": 8,
+      "plate_codes": [
+        "BJXG08"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    },
+    {
+      "item_no": 16,
+      "order_no": "BJ-BG-20261210-01",
+      "notice_id": "BJ-XG-08",
+      "step": 8,
+      "kind": "restore_original",
+      "change_no": 9,
+      "restore_key": "bj-restore-BJ-BG-20261210-01-08",
+      "legacy_marked_published": false,
+      "notice_title": "北街立面补贴告示（补登第8张）",
+      "notice_role": "new",
+      "registered_seq": 8,
+      "plate_codes": [
+        "BJXG08"
+      ],
+      "actual_published_now": false,
+      "official_publication": null
+    }
+  ],
+  "legacy_marked_count": 8,
+  "attachment": {
+    "单据": "北街送牌单",
+    "班次": "早班",
+    "班次代码": "morning",
+    "发车时点": "2026-12-10 08:30",
+    "核对代次": 1,
+    "随车牌号": [
+      "BJJP01",
+      "BJJP02",
+      "BJJP03",
+      "BJJP04"
+    ],
+    "牌号数量": 4,
+    "manifest": {
+      "单据名称": "北街送牌单",
+      "单据编号": "BJ-SPD-20261210-morning",
+      "街道": "北街",
+      "变更单号": "BJ-BG-20261210-01",
+      "业务日期": "2026-12-10",
+      "班次": "早班",
+      "班次代码": "morning",
+      "发车时点": "2026-12-10 08:30",
+      "随车牌号": [
+        "BJJP01",
+        "BJJP02",
+        "BJJP03",
+        "BJJP04"
+      ],
+      "牌号数量": 4,
+      "随车核对": {
+        "规则": "随车的牌要与发车时已经公布的告示逐张相符",
+        "核对代次": 1,
+        "已公布告示": [
+          {
+            "notice_id": "BJ-GG-2026-001",
+            "title": "北街沿街修缮立面补贴原公告",
+            "role": "original",
+            "牌号": [
+              "BJJP01",
+              "BJJP02",
+              "BJJP03",
+              "BJJP04"
+            ]
+          }
+        ],
+        "随车牌证据": [
+          {
+            "plate": "BJJP01",
+            "notice_id": "BJ-GG-2026-001",
+            "title": "北街沿街修缮立面补贴原公告"
+          },
+          {
+            "plate": "BJJP02",
+            "notice_id": "BJ-GG-2026-001",
+            "title": "北街沿街修缮立面补贴原公告"
+          },
+          {
+            "plate": "BJJP03",
+            "notice_id": "BJ-GG-2026-001",
+            "title": "北街沿街修缮立面补贴原公告"
+          },
+          {
+            "plate": "BJJP04",
+            "notice_id": "BJ-GG-2026-001",
+            "title": "北街沿街修缮立面补贴原公告"
+          }
+        ],
+        "逐张相符": true
+      },
+      "未赶上本趟": [
+        {
+          "notice_id": "BJ-XG-01",
+          "title": "北街立面补贴告示（补登第1张）",
+          "牌号": [
+            "BJXG01"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        },
+        {
+          "notice_id": "BJ-XG-02",
+          "title": "北街立面补贴告示（补登第2张）",
+          "牌号": [
+            "BJXG02"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        },
+        {
+          "notice_id": "BJ-XG-03",
+          "title": "北街立面补贴告示（补登第3张）",
+          "牌号": [
+            "BJXG03"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        },
+        {
+          "notice_id": "BJ-XG-04",
+          "title": "北街立面补贴告示（补登第4张）",
+          "牌号": [
+            "BJXG04"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        },
+        {
+          "notice_id": "BJ-XG-05",
+          "title": "北街立面补贴告示（补登第5张）",
+          "牌号": [
+            "BJXG05"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        },
+        {
+          "notice_id": "BJ-XG-06",
+          "title": "北街立面补贴告示（补登第6张）",
+          "牌号": [
+            "BJXG06"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        },
+        {
+          "notice_id": "BJ-XG-07",
+          "title": "北街立面补贴告示（补登第7张）",
+          "牌号": [
+            "BJXG07"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        },
+        {
+          "notice_id": "BJ-XG-08",
+          "title": "北街立面补贴告示（补登第8张）",
+          "牌号": [
+            "BJXG08"
+          ],
+          "原因": "发车时点 08:30 该告示尚未正式公布（补贴办定在 09:00 开门公布），北街今天只出一趟车，未赶上本趟，等明天"
+        }
+      ],
+      "车次约束": "北街今天只出一趟车；没赶上这趟车的告示/牌号等明天",
+      "出具人": "beijie-desk"
+    }
+  }
+}

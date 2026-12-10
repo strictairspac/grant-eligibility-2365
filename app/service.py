@@ -1,5 +1,6 @@
 from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases
 from app.access import Actor
+from app.beijie import BeijieService
 from app.db import Store
 from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE, RECORDS
 from app.errors import BusinessError
@@ -13,6 +14,7 @@ class CatalogService:
     def __init__(self, database):
         self.store = Store(database)
         self.store.initialize()
+        self.beijie = BeijieService(self.store)
 
     def seed(self):
         with self.store.transaction(write=True) as db:

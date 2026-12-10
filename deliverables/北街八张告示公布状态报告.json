@@ -1,0 +1,217 @@
+{
+  "case_no": "BJ-CASE-20261210",
+  "street": "北街",
+  "business_date": "2026-12-10",
+  "headline": "截至早班车发车（08:30），8张新告示均已补登但尚未正式公布，当前生效代次仅含原公告及其4张街牌；变更明细“已公布1→8”为旧流程误标。",
+  "decision_point": {
+    "shift": "morning",
+    "shift_label": "早班",
+    "now_minute": 510,
+    "now_text": "08:30",
+    "opening_publication_minute": 540,
+    "opening_publication_text": "09:00"
+  },
+  "active_generation": 1,
+  "active_release_reason": "beijie_original_announcement",
+  "notices": [
+    {
+      "notice_id": "BJ-GG-2026-001",
+      "role": "original",
+      "title": "北街沿街修缮立面补贴原公告",
+      "plate_codes": [
+        "BJJP01",
+        "BJJP02",
+        "BJJP03",
+        "BJJP04"
+      ],
+      "plate_labels": [
+        "北街1号街牌",
+        "北街2号街牌",
+        "北街3号街牌",
+        "北街4号街牌"
+      ],
+      "registered_seq": 0,
+      "change_no": null,
+      "legacy_marked_published": false,
+      "mark_step": null,
+      "publication_status": "published",
+      "officially_published": true,
+      "official_publication": {
+        "generation": 1,
+        "published_at_minute": 480,
+        "published_at": "08:00",
+        "actor": "beijie-desk"
+      }
+    },
+    {
+      "notice_id": "BJ-XG-01",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第1张）",
+      "plate_codes": [
+        "BJXG01"
+      ],
+      "plate_labels": [
+        "北街新告示牌第1号"
+      ],
+      "registered_seq": 1,
+      "change_no": 2,
+      "legacy_marked_published": true,
+      "mark_step": 1,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    },
+    {
+      "notice_id": "BJ-XG-02",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第2张）",
+      "plate_codes": [
+        "BJXG02"
+      ],
+      "plate_labels": [
+        "北街新告示牌第2号"
+      ],
+      "registered_seq": 2,
+      "change_no": 3,
+      "legacy_marked_published": true,
+      "mark_step": 2,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    },
+    {
+      "notice_id": "BJ-XG-03",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第3张）",
+      "plate_codes": [
+        "BJXG03"
+      ],
+      "plate_labels": [
+        "北街新告示牌第3号"
+      ],
+      "registered_seq": 3,
+      "change_no": 4,
+      "legacy_marked_published": true,
+      "mark_step": 3,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    },
+    {
+      "notice_id": "BJ-XG-04",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第4张）",
+      "plate_codes": [
+        "BJXG04"
+      ],
+      "plate_labels": [
+        "北街新告示牌第4号"
+      ],
+      "registered_seq": 4,
+      "change_no": 5,
+      "legacy_marked_published": true,
+      "mark_step": 4,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    },
+    {
+      "notice_id": "BJ-XG-05",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第5张）",
+      "plate_codes": [
+        "BJXG05"
+      ],
+      "plate_labels": [
+        "北街新告示牌第5号"
+      ],
+      "registered_seq": 5,
+      "change_no": 6,
+      "legacy_marked_published": true,
+      "mark_step": 5,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    },
+    {
+      "notice_id": "BJ-XG-06",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第6张）",
+      "plate_codes": [
+        "BJXG06"
+      ],
+      "plate_labels": [
+        "北街新告示牌第6号"
+      ],
+      "registered_seq": 6,
+      "change_no": 7,
+      "legacy_marked_published": true,
+      "mark_step": 6,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    },
+    {
+      "notice_id": "BJ-XG-07",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第7张）",
+      "plate_codes": [
+        "BJXG07"
+      ],
+      "plate_labels": [
+        "北街新告示牌第7号"
+      ],
+      "registered_seq": 7,
+      "change_no": 8,
+      "legacy_marked_published": true,
+      "mark_step": 7,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    },
+    {
+      "notice_id": "BJ-XG-08",
+      "role": "new",
+      "title": "北街立面补贴告示（补登第8张）",
+      "plate_codes": [
+        "BJXG08"
+      ],
+      "plate_labels": [
+        "北街新告示牌第8号"
+      ],
+      "registered_seq": 8,
+      "change_no": 9,
+      "legacy_marked_published": true,
+      "mark_step": 8,
+      "publication_status": "registered_pending_opening",
+      "officially_published": false,
+      "official_publication": null
+    }
+  ],
+  "counts": {
+    "new_notices_registered": 8,
+    "new_notices_actually_published": 0,
+    "new_notices_pending_official_publication": 8,
+    "original_announcement_published": 1,
+    "plates_on_live_notices": 4,
+    "truthful_published_total_notices": 1
+  },
+  "change_detail": {
+    "order_no": "BJ-BG-20261210-01",
+    "reported_marked_published_count": 8,
+    "mark_progression": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "progression_is_1_to_8": true,
+    "mislabeled_new_notices": 8,
+    "basis": "旧流程每补登一张新告示就恢复一次原公告，并把该恢复误记成新告示已公布，变更明细上的已公布计数由1累加到8；恢复原公告不等于公布新告示。",
+    "correction_rule": "每张新告示的公布状态以当前生效发布代次的 release_documents 快照、以及补贴办的正式公布记录为准；补登与变更明细标记均不能替代正式公布。"
+  }
+}

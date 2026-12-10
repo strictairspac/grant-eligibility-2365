@@ -55,6 +55,16 @@ def dispatch_get(service, actor, path, query):
         return {"events": service.events(actor, query_integer(query, "after", 0))}
     if path == "/v1/measurements":
         return service.measurements(actor, query_integer(query, "generation"))
+    if path == "/v1/beijie/report":
+        return service.beijie.report(actor)
+    if path == "/v1/beijie/change-order":
+        return service.beijie.change_order(actor, query.get("order_no"))
+    if path == "/v1/beijie/manifest":
+        shift = query.get("shift", "morning")
+        return service.beijie.preview_manifest(
+            actor, shift, query_integer(query, "at", optional=True))
+    if path == "/v1/beijie/notices":
+        return service.beijie.search_notices(actor, query.get("q", ""))
     raise Missing("No such endpoint")
 
 
@@ -65,6 +75,16 @@ def dispatch_post(service, actor, path, payload, key):
         return service.preview(actor, payload)
     if path == "/v1/feedback":
         return service.add_feedback(actor, payload)
+    if path == "/v1/beijie/init":
+        return service.beijie.seed_case(actor)
+    if path == "/v1/beijie/publish-new":
+        return service.beijie.publish_new_notices(actor, payload.get("at_minute", 9 * 60))
+    if path == "/v1/beijie/restore":
+        return service.beijie.restore(actor, payload.get("order_no"),
+                                      payload.get("notice_id"), key)
+    if path == "/v1/beijie/manifest":
+        return service.beijie.issue_manifest(
+            actor, payload.get("shift", "morning"), payload.get("at_minute"), key)
     commands = {"ingest", "stage", "publish", "rollback", "operate"}
     prefix = "/v1/"
     if path.startswith(prefix) and path[len(prefix):] in commands:
