@@ -1,0 +1,8 @@
+{
+  "command": "close_round",
+  "payload": {
+    "id": "G-N6",
+    "reason": "budget_exhausted"
+  },
+  "expected_generation": 1
+}
